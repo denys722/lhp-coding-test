@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+docker run --rm \
+  -u "$(id -u):$(id -g)" \
+  -v "${ROOT}:/app" \
+  -w /app \
+  php:8.3-cli \
+  php artisan "$@"
